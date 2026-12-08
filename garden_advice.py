@@ -1,11 +1,8 @@
 """Garden advice program.
 
-Gives gardening advice based on the season and the type of plant.
+Asks the user for the season and the type of plant, then gives gardening
+advice for them.
 """
-
-# Hardcoded values for the season and plant type.
-SEASON = "summer"  # TODO: Replace with input() to allow user interaction.
-PLANT_TYPE = "flower"  # TODO: Replace with input() to allow user interaction.
 
 
 def get_season_advice(season):
@@ -54,10 +51,38 @@ def build_advice(season, plant_type):
     return get_season_advice(season) + get_plant_advice(plant_type)
 
 
+def get_user_choice(prompt):
+    """Ask the user a question until they type a non-empty answer.
+
+    The answer is stripped of extra spaces and made lowercase, so that
+    "  Summer " and "summer" are treated the same.
+
+    Args:
+        prompt (str): The question to show the user.
+
+    Returns:
+        str: The cleaned-up answer.
+    """
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer:
+            return answer
+        print("Input cannot be empty. Please try again.")
+
+
 def main():
-    """Generate the advice for the chosen season and plant, and print it."""
-    advice = build_advice(SEASON, PLANT_TYPE)
-    print(advice)
+    """Ask for the season and plant type, then print the advice."""
+    try:
+        season = get_user_choice("Enter the season (e.g. summer, winter): ")
+        plant_type = get_user_choice(
+            "Enter the plant type (e.g. flower, vegetable): "
+        )
+    except (EOFError, KeyboardInterrupt):
+        # The user closed the input (Ctrl+D / Ctrl+C), so stop politely.
+        print("\nNo input received. Goodbye!")
+        return
+
+    print(build_advice(season, plant_type))
 
 
 if __name__ == "__main__":
